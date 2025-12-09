@@ -1,0 +1,58 @@
+{% extends 'staff_list/base.html' %}
+{% block content %}
+
+<h2 class="mb-4 text-center">Our Staff Members</h2>
+<form method="get" class="row justify-content-center mb-4">
+    <div class="col-md-4">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            class="form-control"
+            placeholder="Search by name, role, or section">
+    </div>
+    <div class="col-md-2 mt-2 mt-md-0">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+    {% if query %}
+        <div class="col-12 text-center mt-2">
+            <p class="text-muted mb-0">
+                Showing results for "<strong>{{ query }}</strong>"
+            </p>
+        </div>
+    {% endif %}
+</form>
+git init
+git add .
+git commit -m "Initial project upload"
+
+
+<div class="row">
+
+    {% for member in staff %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow">
+
+            {% if member.photo %}
+                <img src="{{ member.photo.url }}" class="card-img-top rounded" style="height:250px; object-fit:cover;">
+            {% else %}
+                <img src="https://via.placeholder.com/300x250" class="card-img-top rounded">
+            {% endif %}
+
+            <div class="card-body text-center">
+                <h5>{{ member.name }}</h5>
+                <p>{{ member.role }}</p>
+
+                <a href="/staff/{{ member.slug }}/" class="btn btn-primary btn-sm mt-2">
+                    View Details
+                </a>
+            </div>
+
+        </div>
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}
+

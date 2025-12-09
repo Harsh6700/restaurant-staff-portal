@@ -1,0 +1,54 @@
+{% extends "staff_list/base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <a href="/staff/" class="btn btn-secondary mb-3">← Back to List</a>
+
+    <div class="card shadow">
+        {% if shifts %}
+    <h4 class="mt-4">Upcoming Shifts</h4>
+    <table class="table table-striped mt-2">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Start</th>
+                <th>End</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for shift in shifts %}
+                <tr>
+                    <td>{{ shift.date }}</td>
+                    <td>{{ shift.start_time }}</td>
+                    <td>{{ shift.end_time }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p class="text-muted mt-4">No shifts scheduled yet.</p>
+{% endif %}
+
+
+        {% if staff.photo %}
+            <img src="{{ staff.photo.url }}" class="card-img-top" style="height: 300px; object-fit: cover;">
+        {% else %}
+            <img src="https://via.placeholder.com/600x300" class="card-img-top">
+        {% endif %}
+
+        <div class="card-body">
+            <h2>{{ staff.name }}</h2>
+            <h5 class="text-muted">{{ staff.role }}</h5>
+
+            <p class="mt-3"><strong>Bio:</strong> {{ staff.bio }}</p>
+            <p><strong>Hired Date:</strong> {{ staff.hire_date }}</p>
+
+            {% if staff.section %}
+            <p><strong>Section:</strong> {{ staff.section.name }}</p>
+            {% else %}
+            <p><strong>Section:</strong> Not Assigned</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
